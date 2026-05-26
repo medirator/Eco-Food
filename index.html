@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Food — Маркетплейс фермерских продуктов</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; color: #333; }
+
+        header {
+            background-color: #2d6a4f;
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header .logo { font-size: 24px; font-weight: bold; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-size: 15px; }
+        nav a:hover { text-decoration: underline; }
+        .cart-btn {
+            background: white;
+            color: #2d6a4f;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #52b788, #2d6a4f);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .hero h1 { font-size: 42px; margin-bottom: 15px; }
+        .hero p { font-size: 18px; margin-bottom: 30px; }
+        .hero-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .hero button {
+            background: white;
+            color: #2d6a4f;
+            border: none;
+            padding: 14px 35px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .hero button:hover { background: #d8f3dc; }
+
+        .search-bar {
+            background: #f8f9fa;
+            padding: 25px 40px;
+            text-align: center;
+        }
+        .search-bar input {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 20px;
+            border: 2px solid #2d6a4f;
+            border-radius: 30px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .categories {
+            text-align: center;
+            padding: 40px;
+            background: white;
+        }
+        .categories h2 { font-size: 26px; margin-bottom: 25px; color: #2d6a4f; }
+        .cat-grid { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .cat-item {
+            background: #f8f9fa;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 20px 25px;
+            width: 130px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .cat-item:hover, .cat-item.active {
+            border-color: #2d6a4f;
+            background: #d8f3dc;
+        }
+        .cat-item .icon { font-size: 35px; margin-bottom: 8px; }
+        .cat-item p { font-size: 13px; font-weight: bold; }
+
+        .products { padding: 40px; text-align: center; background: #f8f9fa; }
+        .products h2 { font-size: 26px; margin-bottom: 25px; color: #2d6a4f; }
+        .product-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            width: 210px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-card .img {
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            background: #d8f3dc;
+        }
+        .product-card .info { padding: 12px; text-align: left; }
+        .product-card .info h3 { font-size: 14px; margin-bottom: 4px; }
+        .product-card .info .farm { font-size: 11px; color: #888; margin-bottom: 6px; }
+        .product-card .info .price { font-size: 15px; color: #2d6a4f; font-weight: bold; }
+        .product-card .info button {
+            margin-top: 8px;
+            width: 100%;
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 7px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .product-card .info button:hover { background: #52b788; }
+        .no-results { color: #888; font-size: 16px; padding: 40px; }
+
+        .about {
+            background: #d8f3dc;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        .about h2 { font-size: 26px; margin-bottom: 15px; color: #2d6a4f; }
+        .about p { font-size: 16px; max-width: 650px; margin: 0 auto; line-height: 1.8; }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .stat { text-align: center; }
+        .stat .num { font-size: 36px; font-weight: bold; color: #2d6a4f; }
+        .stat .label { font-size: 14px; color: #555; }
+
+        .contact {
+            padding: 60px 40px;
+            text-align: center;
+            background: white;
+        }
+        .contact h2 { font-size: 26px; margin-bottom: 30px; color: #2d6a4f; }
+        .contact-grid { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; }
+        .contact-info { text-align: left; }
+        .contact-info p { margin-bottom: 12px; font-size: 15px; }
+        .contact-info span { font-size: 20px; margin-right: 10px; }
+        .contact-form { display: flex; flex-direction: column; gap: 12px; width: 350px; }
+        .contact-form input, .contact-form textarea {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            font-family: Arial;
+        }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: #2d6a4f; }
+        .contact-form textarea { height: 100px; resize: none; }
+        .contact-form button {
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .contact-form button:hover { background: #52b788; }
+
+        footer {
+            background: #1b4332;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* КОРЗИНА */
+        .cart-overlay {
+            display: none;
+            position: fixed;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+        }
+        .cart-panel {
+            position: fixed;
+            top: 0; right: 0;
+            width: 350px;
+            height: 100%;
+            background: white;
+            z-index: 201;
+            padding: 25px;
+            overflow-y: auto;
+            transform: translateX(100%);
+            transition: transform 0.3s;
+        }
+        .cart-panel.open { transform: translateX(0); }
+        .cart-overlay.open { display: block; }
+        .cart-panel h2 { color: #2d6a4f; margin-bottom: 20px; }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-item .name { font-size: 14px; font-weight: bold; }
+        .cart-item .price { font-size: 13px; color: #888; }
+        .cart-item .remove {
+            background: none;
+            border: none;
+            color: #e63946;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .cart-total {
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #2d6a4f;
+        }
+        .checkout-btn {
+            margin-top: 15px;
+            width: 100%;
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .checkout-btn:hover { background: #52b788; }
+        .empty-cart { color: #888; text-align: center; margin-top: 40px; font-size: 15px; }
+        .close-cart {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header>
+        <div class="logo">🌿 Eco-Food</div>
+        <nav>
+            <a href="#" onclick="scrollTo(0,0)">Главная</a>
+            <a href="#" onclick="document.querySelector('.categories').scrollIntoView({behavior:'smooth'})">Каталог</a>
+            <a href="#" onclick="document.querySelector('.about').scrollIntoView({behavior:'smooth'})">О нас</a>
+            <a href="#" onclick="document.querySelector('.contact').scrollIntoView({behavior:'smooth'})">Контакты</a>
+            <button class="cart-btn" onclick="openCart()">🛒 Корзина (<span id="cartNum">0</span>)</button>
+        </nav>
+    </header>
+
+    <!-- ГЕРОЙ -->
+    <section class="hero">
+        <h1>Свежие продукты прямо с фермы</h1>
+        <p>Покупайте натуральные фермерские продукты Кыргызстана без посредников</p>
+        <div class="hero-btns">
+            <button onclick="document.querySelector('.products').scrollIntoView({behavior:'smooth'})">Перейти в каталог</button>
+            <button onclick="document.querySelector('.contact').scrollIntoView({behavior:'smooth'})">Связаться с нами</button>
+        </div>
+    </section>
+
+    <!-- ПОИСК -->
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍 Найти продукт..." oninput="filterProducts()">
+    </div>
+
+    <!-- КАТЕГОРИИ -->
+    <section class="categories">
+        <h2>Категории</h2>
+        <div class="cat-grid">
+            <div class="cat-item active" onclick="filterCategory('все', this)"><div class="icon">🛒</div><p>Все</p></div>
+            <div class="cat-item" onclick="filterCategory('овощи', this)"><div class="icon">🥦</div><p>Овощи</p></div>
+            <div class="cat-item" onclick="filterCategory('фрукты', this)"><div class="icon">🍎</div><p>Фрукты</p></div>
+            <div class="cat-item" onclick="filterCategory('молочное', this)"><div class="icon">🥛</div><p>Молочное</p></div>
+            <div class="cat-item" onclick="filterCategory('мёд', this)"><div class="icon">🍯</div><p>Мёд</p></div>
+            <div class="cat-item" onclick="filterCategory('яйца', this)"><div class="icon">🥚</div><p>Яйца</p></div>
+            <div class="cat-item" onclick="filterCategory('зерновые', this)"><div class="icon">🌾</div><p>Зерновые</p></div>
+            <div class="cat-item" onclick="filterCategory('мясо', this)"><div class="icon">🥩</div><p>Мясо</p></div>
+        </div>
+    </section>
+
+    <!-- ТОВАРЫ -->
+    <section class="products">
+        <h2>Каталог товаров</h2>
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- О НАС -->
+    <section class="about">
+        <h2>О проекте Eco-Food</h2>
+        <p>Eco-Food — это онлайн-маркетплейс, который соединяет местных фермеров Кыргызстана с покупателями напрямую. Мы помогаем поддерживать малый бизнес и обеспечивать людей свежими, натуральными продуктами без лишних посредников и наценок.</p>
+        <div class="stats">
+            <div class="stat"><div class="num">50+</div><div class="label">Фермеров</div></div>
+            <div class="stat"><div class="num">200+</div><div class="label">Товаров</div></div>
+            <div class="stat"><div class="num">1000+</div><div class="label">Покупателей</div></div>
+            <div class="stat"><div class="num">7</div><div class="label">Регионов КР</div></div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="contact">
+        <h2>Контакты</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <p><span>📍</span>г. Бишкек, ул. Чуйская 123</p>
+                <p><span>📞</span>+996 700 123 456</p>
+                <p><span>📧</span>info@eco-food.kg</p>
+                <p><span>🕐</span>Пн-Пт: 9:00 — 18:00</p>
+                <p><span>📱</span>Instagram: @ecofood.kg</p>
+            </div>
+            <div class="contact-form">
+                <input type="text" placeholder="Ваше имя" id="contactName">
+                <input type="email" placeholder="Email" id="contactEmail">
+                <textarea placeholder="Ваше сообщение"></textarea>
+                <button onclick="sendMessage()">Отправить сообщение</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <p>© 2026 Eco-Food. Все права защищены. | Бишкек, Кыргызстан</p>
+    </footer>
+
+    <!-- КОРЗИНА ПАНЕЛЬ -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="cart-panel" id="cartPanel">
+        <button class="close-cart" onclick="closeCart()">✕</button>
+        <h2>🛒 Корзина</h2>
+        <div id="cartItems"></div>
+        <div class="cart-total" id="cartTotal"></div>
+        <button class="checkout-btn" id="checkoutBtn" style="display:none" onclick="checkout()">Оформить заказ</button>
+    </div>
+
+    <script>
+        const products = [
+            { name: "Помидоры", farm: "Ферма Алматы", price: 135, unit: "кг", icon: "🍅", cat: "овощи" },
+            { name: "Огурцы", farm: "Ферма Чуй", price: 80, unit: "кг", icon: "🥒", cat: "овощи" },
+            { name: "Картофель", farm: "Ферма Ош", price: 40, unit: "кг", icon: "🥔", cat: "овощи" },
+            { name: "Морковь", farm: "Ферма Талас", price: 50, unit: "кг", icon: "🥕", cat: "овощи" },
+            { name: "Перец болгарский", farm: "Ферма Джалал-Абад", price: 150, unit: "кг", icon: "🫑", cat: "овощи" },
+            { name: "Лук репчатый", farm: "Ферма Баткен", price: 35, unit: "кг", icon: "🧅", cat: "овощи" },
+            { name: "Чеснок", farm: "Ферма Ош", price: 200, unit: "кг", icon: "🧄", cat: "овощи" },
+            { name: "Капуста", farm: "Ферма Чуй", price: 45, unit: "кг", icon: "🥬", cat: "овощи" },
+            { name: "Яблоки Апорт", farm: "Сад Иссык-Куль", price: 90, unit: "кг", icon: "🍎", cat: "фрукты" },
+            { name: "Груши", farm: "Сад Алматы", price: 130, unit: "кг", icon: "🍐", cat: "фрукты" },
+            { name: "Виноград", farm: "Ферма Ош", price: 180, unit: "кг", icon: "🍇", cat: "фрукты" },
+            { name: "Арбуз", farm: "Ферма Баткен", price: 25, unit: "кг", icon: "🍉", cat: "фрукты" },
+            { name: "Персики", farm: "Сад Джалал-Абад", price: 150, unit: "кг", icon: "🍑", cat: "фрукты" },
+            { name: "Абрикосы", farm: "Сад Иссык-Куль", price: 130, unit: "кг", icon: "🟠", cat: "фрукты" },
+            { name: "Молоко", farm: "Ферма Токмок", price: 80, unit: "л", icon: "🥛", cat: "молочное" },
+            { name: "Сыр домашний", farm: "Ферма Каракол", price: 480, unit: "кг", icon: "🧀", cat: "молочное" },
+            { name: "Творог", farm: "Ферма Нарын", price: 240, unit: "кг", icon: "🫙", cat: "молочное" },
+            { name: "Сметана", farm: "Ферма Токмок", price: 250, unit: "кг", icon: "🥣", cat: "молочное" },
+            { name: "Масло сливочное", farm: "Ферма Каракол", price: 550, unit: "кг", icon: "🧈", cat: "молочное" },
+            { name: "Мёд горный", farm: "Пасека Нарын", price: 550, unit: "кг", icon: "🍯", cat: "мёд" },
+            { name: "Мёд цветочный", farm: "Пасека Иссык-Куль", price: 350, unit: "кг", icon: "🍯", cat: "мёд" },
+            { name: "Мёд акациевый", farm: "Пасека Чуй", price: 450, unit: "кг", icon: "🍯", cat: "мёд" },
+            { name: "Яйца домашние", farm: "Ферма Чуй", price: 15, unit: "шт", icon: "🥚", cat: "яйца" },
+            { name: "Яйца перепелиные", farm: "Ферма Бишкек", price: 10, unit: "шт", icon: "🥚", cat: "яйца" },
+            { name: "Пшеница", farm: "Ферма Талас", price: 35, unit: "кг", icon: "🌾", cat: "зерновые" },
+            { name: "Мука домашняя", farm: "Мельница Чуй", price: 55, unit: "кг", icon: "🌾", cat: "зерновые" },
+            { name: "Баранина", farm: "Ферма Нарын", price: 800, unit: "кг", icon: "🥩", cat: "мясо" },
+            { name: "Говядина", farm: "Ферма Иссык-Куль", price: 750, unit: "кг", icon: "🥩", cat: "мясо" },
+            { name: "Курица домашняя", farm: "Ферма Чуй", price: 350, unit: "кг", icon: "🍗", cat: "мясо" },
+        ];
+
+        let cart = [];
+        let activeCategory = "все";
+
+        function renderProducts(list) {
+            const grid = document.getElementById('productGrid');
+            if (list.length === 0) {
+                grid.innerHTML = '<p class="no-results">Ничего не найдено 😕</p>';
+                return;
+            }
+            grid.innerHTML = list.map((p, i) => `
+                <div class="product-card">
+                    <div class="img">${p.icon}</div>
+                    <div class="info">
+                        <h3>${p.name}</h3>
+                        <p class="farm">${p.farm}</p>
+                        <p class="price">${p.price} сом/${p.unit}</p>
+                        <button onclick="addToCart(${products.indexOf(p)})">В корзину</button>
+                    </div>
+                </div>`).join('');
+        }
+
+        function filterCategory(cat, el) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-item').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            filterProducts();
+        }
+
+        function filterProducts() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = products;
+            if (activeCategory !== 'все') filtered = filtered.filter(p => p.cat === activeCategory);
+            if (search) filtered = filtered.filter(p => p.name.toLowerCase().includes(search));
+            renderProducts(filtered);
+        }
+
+        function addToCart(index) {
+            const p = products[index];
+            const existing = cart.find(i => i.name === p.name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...p, qty: 1 });
+            }
+            updateCart();
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(i => i.name !== name);
+            updateCart();
+            renderCartPanel();
+        }
+
+        function updateCart() {
+            document.getElementById('cartNum').textContent = cart.reduce((s, i) => s + i.qty, 0);
+            renderCartPanel();
+        }
+
+        function renderCartPanel() {
+            const container = document.getElementById('cartItems');
+            const totalEl = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="empty-cart">Корзина пуста</p>';
+                totalEl.textContent = '';
+                checkoutBtn.style.display = 'none';
+                return;
+            }
+            container.innerHTML = cart.map(i => `
+                <div class="cart-item">
+                    <div>
+                        <div class="name">${i.icon} ${i.name} x${i.qty}</div>
+                        <div class="price">${i.price * i.qty} сом</div>
+                    </div>
+                    <button class="remove" onclick="removeFromCart('${i.name}')">✕</button>
+                </div>`).join('');
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            totalEl.textContent = `Итого: ${total} сом`;
+            checkoutBtn.style.display = 'block';
+        }
+
+        function openCart() {
+            document.getElementById('cartPanel').classList.add('open');
+            document.getElementById('cartOverlay').classList.add('open');
+        }
+
+        function closeCart() {
+            document.getElementById('cartPanel').classList.remove('open');
+            document.getElementById('cartOverlay').classList.remove('open');
+        }
+
+        function checkout() {
+            alert('Заказ оформлен! Мы свяжемся с вами в ближайшее время.');
+            cart = [];
+            updateCart();
+            closeCart();
+        }
+
+        function sendMessage() {
+            const name = document.getElementById('contactName').value;
+            if (!name) { alert('Введите ваше имя'); return; }
+            alert('Спасибо, ' + name + '! Мы получили ваше сообщение и скоро ответим.');
+        }
+
+        renderProducts(products);
+    </script>
+</body>
+</html>
